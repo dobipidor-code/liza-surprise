@@ -20,18 +20,24 @@ button:disabled{background:linear-gradient(135deg,#38303b,#211b27);border-color:
 .hidden{display:none!important}
 .video-area{animation:appear 1s ease}
 @keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
 .photo-button{position:relative;overflow:hidden;isolation:isolate}
 .photo-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:pointer;font-size:100px}
 .photo-hint{color:#ffc0dc;font-size:14px;line-height:1.6;max-width:320px;margin:12px auto 22px;text-shadow:0 0 12px #ff258d66}
+
 .photo-wrap,.video-wrap{position:relative;width:100%;max-width:340px;padding:12px;margin:22px auto}
 .photo-frame,.video-frame{position:relative;z-index:2;padding:7px;border-radius:20px;border:2px solid #ff4c9e;background:#170a19;box-shadow:0 0 20px #ff258d,0 0 45px #ff258d66}
 #photoPreview{display:block;width:100%;max-height:55vh;aspect-ratio:9/12;object-fit:cover;border-radius:13px;background:#000}
+#videoPreview{display:block;width:100%;max-height:55vh;aspect-ratio:9/12;object-fit:contain;border-radius:13px;background:#000}
 video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:contain;border-radius:13px;background:#000}
+
 .heart{position:absolute;z-index:3;font-size:25px;color:#ff4d9b;text-shadow:0 0 12px #ff1680;pointer-events:none;animation:heartFloat 3s ease-in-out infinite}
 .h1{top:-8px;left:5%}.h2{top:15%;right:-8px;animation-delay:.5s}.h3{bottom:5%;left:-10px;animation-delay:1s}.h4{bottom:-10px;right:10%;animation-delay:1.5s}.h5{top:45%;left:-12px;animation-delay:.8s}.h6{top:45%;right:-12px;animation-delay:1.3s}
 @keyframes heartFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-13px) scale(1.2)}}
+
 .particle{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:float 7s linear forwards}
 @keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
 .small-note{font-size:12px;color:#c99ab8;margin:12px 0 18px}
 .unlock-note{color:#e5b5d0;font-size:13px;margin:10px auto 15px;line-height:1.6;max-width:320px}
 .lock-button{min-width:240px;position:relative}
@@ -43,9 +49,77 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
 @keyframes lockFly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}45%{opacity:1;transform:translate(12px,-35px) rotate(25deg) scale(1.3)}100%{opacity:0;transform:translate(45px,-100px) rotate(65deg) scale(.4)}}
 .unlock-hearts{font-size:25px;animation:unlockHearts 1.2s ease}
 @keyframes unlockHearts{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:scale(1)}}
+
+/* Спливаюча хмаринка */
+.cloud-overlay{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ background:#09051099;
+ backdrop-filter:blur(5px);
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .35s ease;
+}
+.cloud-overlay.show{opacity:1}
+.cloud-message{
+ position:relative;
+ width:min(340px,90vw);
+ padding:27px 23px;
+ border:2px solid #ff9dce;
+ border-radius:45% 45% 38% 38% / 35% 35% 30% 30%;
+ background:linear-gradient(145deg,#ffe0ef,#ff9acb);
+ color:#741344;
+ box-shadow:0 0 25px #ff4c9e,0 0 65px #ff258d88;
+ transform:scale(.55) translateY(35px);
+ transition:transform .55s cubic-bezier(.18,.89,.32,1.35);
+}
+.cloud-overlay.show .cloud-message{
+ transform:scale(1) translateY(0);
+}
+.cloud-message:before,.cloud-message:after{
+ content:"";
+ position:absolute;
+ background:#ffc2df;
+ border:2px solid #ff9dce;
+ border-radius:50%;
+ z-index:-1;
+}
+.cloud-message:before{
+ width:65px;height:65px;left:22px;top:-22px;
+}
+.cloud-message:after{
+ width:75px;height:75px;right:20px;top:-27px;
+}
+.cloud-text{
+ position:relative;
+ z-index:2;
+ font-size:23px;
+ line-height:1.45;
+ font-weight:bold;
+ text-shadow:0 1px 1px #fff;
+}
+.cloud-hearts{font-size:22px;margin-top:12px}
+.cloud-small{font-size:12px;color:#a52c69;margin-top:9px}
 </style>
 </head>
 <body>
+
+<div class="cloud-overlay" id="cloudOverlay">
+ <div class="cloud-message">
+  <div class="cloud-text">
+   Ну якщо так,<br>
+   тоді далі без відмовлянь ❤️🙈
+  </div>
+  <div class="cloud-hearts">💕 ❤️ 💗</div>
+  <div class="cloud-small">Тільки для тебе ❤️</div>
+ </div>
+</div>
+
 <div class="container">
 
 <section id="start">
@@ -59,7 +133,7 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
  <div class="glow">💗</div>
  <h1>Ти моя послушна сучка? ❤️</h1>
  <div class="subtitle">Ну що, перевіримо? 🙈</div>
- <button onclick="showUpload()">ТАК ❤️</button>
+ <button id="yesButton" onclick="showUpload()">ТАК ❤️</button>
 </section>
 
 <section id="uploadSection" class="hidden video-area">
@@ -68,8 +142,8 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
  <div class="subtitle">Жду мою сладенькую з ніжними пальчиками ❤️</div>
 
  <label class="photo-button">
-  ДОДАТИ МОКРЕНЬКУ🥵 📷
-  <input id="photoInput" type="file" accept="image/*" onchange="handlePhoto(event)">
+  ДОДАТИ МОКРЕНЬКУ 🥵 📷
+  <input id="photoInput" type="file" accept="video/*" onchange="handlePhoto(event)">
  </label>
 
  <div class="photo-hint">
@@ -85,16 +159,17 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
    <span class="heart h5">💘</span>
    <span class="heart h6">❤️</span>
    <div class="photo-frame">
-    <img id="photoPreview" alt="Твоє фото">
+    <video id="videoPreview" controls playsinline preload="metadata"></video>
    </div>
   </div>
 
   <h1>Ти ж моя красуня ❤️</h1>
-  <div class="subtitle">А тепер поділись зі мною своїм відеом🥰 🙈</div>
+  <div class="subtitle">А тепер поділись зі мною своїм відео 🥰🙈</div>
 
   <button id="shareButton" onclick="sharePhoto()">ПОДІЛИТИСЯ ВІДЕОМ ❤️</button>
+
   <div class="unlock-note" id="unlockNote">
-   Надішли своє фото мені в Telegram ❤️<br>
+   Надішли своє відео мені в Telegram ❤️<br>
    І тоді замочки злетять та відкриють тобі сюрприз 🔐
   </div>
 
@@ -105,9 +180,8 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
   </div>
 
   <button id="videoButton" class="lock-button" disabled onclick="showVideo()">
-   ВІДКРИТИ ВІДЕО <span id="lockIcon" class="lock-animation">🔒</span>
+   ВІДКРИТИ СЮРПРИЗ <span id="lockIcon" class="lock-animation">🔒</span>
   </button>
-
  </div>
 </section>
 
@@ -129,12 +203,14 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
   </div>
  </div>
 </section>
+
 </div>
 
 <script>
 let selectedPhoto=null;
 let photoUrl=null;
 let photoShared=false;
+let cloudTimer=null;
 
 function openSurprise(){
  document.getElementById('start').classList.add('hidden');
@@ -143,17 +219,32 @@ function openSurprise(){
 }
 
 function showUpload(){
- document.getElementById('surprise').classList.add('hidden');
- document.getElementById('uploadSection').classList.remove('hidden');
- createHearts(25);
+ const overlay=document.getElementById('cloudOverlay');
+ const yesButton=document.getElementById('yesButton');
+
+ yesButton.disabled=true;
+ overlay.classList.add('show');
+
+ clearTimeout(cloudTimer);
+ cloudTimer=setTimeout(()=>{
+  overlay.classList.remove('show');
+
+  setTimeout(()=>{
+   document.getElementById('surprise').classList.add('hidden');
+   document.getElementById('uploadSection').classList.remove('hidden');
+   yesButton.disabled=false;
+   createHearts(35);
+  },400);
+
+ },2200);
 }
 
 function handlePhoto(event){
  const file=event.target.files && event.target.files[0];
  if(!file)return;
 
- if(!file.type.startsWith('image/')){
-  alert('Будь ласка, вибери фото ❤️');
+ if(!file.type.startsWith('video/')){
+  alert('Будь ласка, вибери відео ❤️');
   event.target.value='';
   return;
  }
@@ -164,24 +255,38 @@ function handlePhoto(event){
  if(photoUrl)URL.revokeObjectURL(photoUrl);
  photoUrl=URL.createObjectURL(file);
 
- const preview=document.getElementById('photoPreview');
+ const preview=document.getElementById('videoPreview');
  const result=document.getElementById('photoResult');
- document.getElementById('videoButton').disabled=true;
- document.getElementById('videoButton').innerHTML='ВІДКРИТИ ВІДЕО <span id="lockIcon" class="lock-animation">🔒</span>';
- document.getElementById('unlockNote').innerHTML='Надішли своє фото мені в Telegram ❤️<br>І тоді замочки злетять та відкриють тобі сюрприз 🔐';
- document.getElementById('shareStatus').textContent='Чекаю на твоє фото ❤️';
- document.getElementById('unlockEffect').classList.add('hidden');
- document.getElementById('shareButton').disabled=false;
- document.getElementById('shareButton').textContent='ПОДІЛИТИСЯ ФОТО ❤️';
+ const videoButton=document.getElementById('videoButton');
 
- preview.onload=()=>{result.classList.remove('hidden');createHearts(35)};
- preview.onerror=()=>alert('Не вдалося відкрити це фото. Спробуй вибрати інше ❤️');
+ videoButton.disabled=true;
+ videoButton.classList.remove('unlocked');
+ videoButton.innerHTML='ВІДКРИТИ СЮРПРИЗ <span id="lockIcon" class="lock-animation">🔒</span>';
+
+ document.getElementById('unlockNote').innerHTML=
+ 'Надішли своє відео мені в Telegram ❤️<br>І тоді замочки злетять та відкриють тобі сюрприз 🔐';
+
+ document.getElementById('shareStatus').textContent='Чекаю на твоє відео ❤️';
+ document.getElementById('unlockEffect').classList.add('hidden');
+
+ const shareButton=document.getElementById('shareButton');
+ shareButton.disabled=false;
+ shareButton.textContent='ПОДІЛИТИСЯ ВІДЕОМ ❤️';
+
+ preview.onloadedmetadata=()=>{
+  result.classList.remove('hidden');
+  createHearts(35);
+ };
+ preview.onerror=()=>{
+  alert('Не вдалося відкрити це відео. Спробуй вибрати інше ❤️');
+ };
  preview.src=photoUrl;
+ preview.load();
 }
 
 async function sharePhoto(){
  if(!selectedPhoto){
-  alert('Спочатку додай фото ❤️');
+  alert('Спочатку додай відео ❤️');
   return;
  }
 
@@ -189,18 +294,19 @@ async function sharePhoto(){
  const status=document.getElementById('shareStatus');
 
  if(!navigator.share){
-  status.textContent='Відкрий сайт у Safari, щоб поділитися фото ❤️';
+  status.textContent='Відкрий сайт у Safari, щоб поділитися відео ❤️';
   return;
  }
+
  try{
   const file=new File(
    [selectedPhoto],
-   selectedPhoto.name || 'liza-photo.jpg',
-   {type:selectedPhoto.type || 'image/jpeg'}
+   selectedPhoto.name || 'liza-video.mp4',
+   {type:selectedPhoto.type || 'video/mp4'}
   );
 
   if(!navigator.canShare || !navigator.canShare({files:[file]})){
-   status.textContent='Браузер не підтримує поширення фото. Спробуй Safari ❤️';
+   status.textContent='Браузер не підтримує поширення цього відео. Спробуй Safari ❤️';
    return;
   }
 
@@ -209,39 +315,42 @@ async function sharePhoto(){
 
   await navigator.share({
    files:[file],
-   title:'Моє фото ❤️',
-   text:'Лови моє фото ❤️'
+   title:'Моє відео ❤️',
+   text:'Лови моє відео ❤️'
   });
 
   photoShared=true;
+
   const videoButton=document.getElementById('videoButton');
   const lockIcon=document.getElementById('lockIcon');
 
   status.textContent='Ти це зробила! Сюрприз відкрито ❤️';
-  document.getElementById('unlockNote').textContent='Моя красуня, тепер для тебе немає замочків 😘❤️';
+  document.getElementById('unlockNote').textContent=
+   'Моя красуня, тепер для тебе немає замочків 😘❤️';
 
   if(lockIcon){
    lockIcon.classList.add('fly');
    setTimeout(()=>{
-    videoButton.innerHTML='ВІДКРИТИ ВІДЕО ❤️';
+    videoButton.innerHTML='ВІДКРИТИ СЮРПРИЗ ❤️';
    },450);
   }
+
   videoButton.disabled=false;
   videoButton.classList.add('unlocked');
   document.getElementById('unlockEffect').classList.remove('hidden');
 
-  shareButton.textContent='ФОТО ВІДПРАВЛЕНО ❤️';
+  shareButton.textContent='ВІДЕО ВІДПРАВЛЕНО ❤️';
   createHearts(55);
 
  }catch(err){
   if(err.name==='AbortError'){
    status.textContent='Поширення скасовано. Замочок поки закритий 🔒';
   }else{
-   status.textContent='Не вдалося поділитися фото. Спробуй ще раз ❤️';
+   status.textContent='Не вдалося поділитися відео. Спробуй ще раз ❤️';
   }
 
   shareButton.disabled=false;
-  shareButton.textContent='ПОДІЛИТИСЯ ФОТО ❤️';
+  shareButton.textContent='ПОДІЛИТИСЯ ВІДЕОМ ❤️';
  }
 }
 
@@ -273,6 +382,7 @@ function createHeart(){
 function createHearts(count){
  for(let i=0;i<count;i++)setTimeout(createHeart,i*100);
 }
+
 setInterval(createHeart,1000);
 </script>
 
