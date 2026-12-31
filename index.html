@@ -26,28 +26,12 @@ body{
  justify-content:center;
  padding:20px;
  background:
- radial-gradient(circle at 50% 35%,#42102e 0%,#19091d 38%,#090510 75%);
-}
-
-.heart{
- position:fixed;
- bottom:-30px;
- color:#ff4d9b;
- opacity:0;
- pointer-events:none;
- animation:float 7s linear forwards;
- text-shadow:0 0 15px #ff1680;
-}
-
-@keyframes float{
- 0%{transform:translateY(0) rotate(0);opacity:0}
- 15%{opacity:.8}
- 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+ radial-gradient(circle at 50% 40%,#45102f,#19091d 45%,#090510 85%);
 }
 
 .container{
  width:100%;
- max-width:440px;
+ max-width:460px;
  text-align:center;
  position:relative;
  z-index:2;
@@ -65,15 +49,15 @@ body{
 }
 
 h1{
- font-size:29px;
+ font-size:28px;
  letter-spacing:2px;
- line-height:1.3;
+ line-height:1.4;
  text-shadow:0 0 20px #ff258d;
  margin:0 0 15px;
 }
 
 .subtitle{
- color:#d8a8c5;
+ color:#e5b5d0;
  font-size:15px;
  line-height:1.6;
  margin-bottom:32px;
@@ -93,9 +77,7 @@ button{
  transition:.3s;
 }
 
-button:active{
- transform:scale(.94);
-}
+button:active{transform:scale(.94)}
 
 .hidden{display:none!important}
 
@@ -108,45 +90,75 @@ button:active{
  to{opacity:1;transform:translateY(0)}
 }
 
+.video-wrap{
+ position:relative;
+ width:100%;
+ padding:12px;
+ margin:30px auto 0;
+}
+
 .video-frame{
- padding:8px;
+ position:relative;
+ z-index:2;
+ padding:7px;
  border-radius:20px;
- border:1px solid #ff4c9e;
+ border:2px solid #ff4c9e;
  background:#170a19;
- box-shadow:0 0 30px #ff258d55;
- margin-top:20px;
+ box-shadow:
+ 0 0 20px #ff258d,
+ 0 0 45px #ff258d66;
 }
 
 video{
  display:block;
  width:100%;
- max-height:65vh;
- border-radius:14px;
+ max-height:68vh;
+ border-radius:13px;
  background:#000;
 }
 
-.back{
- margin-top:22px;
- background:#241022;
- border:1px solid #753052;
- font-size:13px;
- padding:12px 22px;
+.heart{
+ position:absolute;
+ z-index:3;
+ font-size:25px;
+ color:#ff4d9b;
+ text-shadow:0 0 12px #ff1680;
+ pointer-events:none;
+ animation:heartFloat 3s ease-in-out infinite;
 }
 
-.particles{
- position:fixed;
- inset:0;
- pointer-events:none;
- overflow:hidden;
+.h1{top:-8px;left:5%}
+.h2{top:15%;right:-8px;animation-delay:.5s}
+.h3{bottom:5%;left:-10px;animation-delay:1s}
+.h4{bottom:-10px;right:10%;animation-delay:1.5s}
+.h5{top:45%;left:-12px;animation-delay:.8s}
+.h6{top:45%;right:-12px;animation-delay:1.3s}
+
+@keyframes heartFloat{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-13px) scale(1.2)}
 }
+
+.particle{
+ position:fixed;
+ bottom:-30px;
+ z-index:1;
+ pointer-events:none;
+ animation:float 7s linear forwards;
+}
+
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.8}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="particles" id="particles"></div>
-
-<main class="container">
+<div class="container">
 
 <section id="start">
 
@@ -164,11 +176,20 @@ video{
 
 </section>
 
-<section id="surprise" class="hidden">
+<section id="surprise" class="hidden video-area">
 
 <div class="glow">💗</div>
 
 <h1>ТВІЙ СЮРПРИЗ</h1>
+
+<div class="video-wrap">
+
+<span class="heart h1">❤️</span>
+<span class="heart h2">💗</span>
+<span class="heart h3">💕</span>
+<span class="heart h4">💖</span>
+<span class="heart h5">💘</span>
+<span class="heart h6">❤️</span>
 
 <div class="video-frame">
 
@@ -178,17 +199,18 @@ video{
  playsinline
  preload="metadata">
 
-<source src="video.mp4" type="video/mp4">
+<source src="liza-video-hearts.mov" type="video/quicktime">
 
 Твій браузер не підтримує відео.
 
 </video>
 
 </div>
+</div>
 
 </section>
 
-</main>
+</div>
 
 <script>
 
@@ -206,7 +228,7 @@ function createHeart(){
 
  const heart=document.createElement('div');
 
- heart.className='heart';
+ heart.className='particle';
 
  heart.innerHTML=['❤️','💗','💕','💖','💘'][
  Math.floor(Math.random()*5)
@@ -227,14 +249,12 @@ function createHeart(){
 function createHearts(count){
 
  for(let i=0;i<count;i++){
-
   setTimeout(createHeart,i*100);
-
  }
 
 }
 
-setInterval(createHeart,900);
+setInterval(createHeart,1000);
 
 </script>
 
