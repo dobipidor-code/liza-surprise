@@ -8,185 +8,45 @@
 
 <style>
 *{box-sizing:border-box}
-
-html,body{
- margin:0;width:100%;min-height:100%;
- font-family:Arial,sans-serif;
- background:#090510;color:white;
-}
-
-body{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- overflow-x:hidden;
- background:radial-gradient(circle at 50% 40%,#45102f,#19091d 45%,#090510 85%);
-}
-
-.container{
- width:100%;
- max-width:460px;
- text-align:center;
- position:relative;
- z-index:2;
-}
-
-.glow{
- font-size:55px;
- margin-bottom:25px;
- filter:drop-shadow(0 0 18px #ff258d);
- animation:pulse 2s infinite;
-}
-
+html,body{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif;background:#090510;color:white}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden;background:radial-gradient(circle at 50% 40%,#45102f,#19091d 45%,#090510 85%)}
+.container{width:100%;max-width:460px;text-align:center;position:relative;z-index:2}
+.glow{font-size:55px;margin-bottom:25px;filter:drop-shadow(0 0 18px #ff258d);animation:pulse 2s infinite}
 @keyframes pulse{50%{transform:scale(1.13)}}
-
-h1{
- font-size:28px;
- letter-spacing:1px;
- line-height:1.4;
- text-shadow:0 0 20px #ff258d;
- margin:0 0 15px;
-}
-
-.subtitle{
- color:#e5b5d0;
- font-size:15px;
- line-height:1.6;
- margin-bottom:28px;
-}
-
-button,.photo-button{
- display:inline-block;
- border:1px solid #ff65ad;
- color:white;
- background:linear-gradient(135deg,#ff278b,#9d1769);
- padding:16px 25px;
- border-radius:40px;
- font-size:15px;
- font-weight:bold;
- letter-spacing:1px;
- box-shadow:0 0 25px #ff258d66;
- cursor:pointer;
- margin:6px;
- -webkit-appearance:none;
- appearance:none;
-}
-
+h1{font-size:28px;letter-spacing:1px;line-height:1.4;text-shadow:0 0 20px #ff258d;margin:0 0 15px}
+.subtitle{color:#e5b5d0;font-size:15px;line-height:1.6;margin-bottom:28px}
+button,.photo-button{display:inline-block;border:1px solid #ff65ad;color:white;background:linear-gradient(135deg,#ff278b,#9d1769);padding:16px 25px;border-radius:40px;font-size:15px;font-weight:bold;letter-spacing:1px;box-shadow:0 0 25px #ff258d66;cursor:pointer;margin:7px;-webkit-appearance:none;appearance:none}
 button:active,.photo-button:active{transform:scale(.95)}
-
+button:disabled{background:linear-gradient(135deg,#38303b,#211b27);border-color:#756477;color:#b9aaba;box-shadow:none;cursor:not-allowed;opacity:1}
 .hidden{display:none!important}
-
 .video-area{animation:appear 1s ease}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-/* Справжнє поле вибору фото поверх кнопки */
-.photo-button{
- position:relative;
- overflow:hidden;
- isolation:isolate;
-}
-
-.photo-button input{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- opacity:0;
- z-index:5;
- cursor:pointer;
- font-size:100px;
-}
-
-.photo-wrap,.video-wrap{
- position:relative;
- width:100%;
- max-width:340px;
- padding:12px;
- margin:22px auto;
-}
-
-.photo-frame,.video-frame{
- position:relative;
- z-index:2;
- padding:7px;
- border-radius:20px;
- border:2px solid #ff4c9e;
- background:#170a19;
- box-shadow:0 0 20px #ff258d,0 0 45px #ff258d66;
-}
-
-#photoPreview{
- display:block;
- width:100%;
- max-height:55vh;
- aspect-ratio:9/12;
- object-fit:cover;
- border-radius:13px;
- background:#000;
-}
-
-video{
- display:block;
- width:100%;
- aspect-ratio:9/16;
- max-height:68vh;
- object-fit:contain;
- border-radius:13px;
- background:#000;
-}
-
-.heart{
- position:absolute;
- z-index:3;
- font-size:25px;
- color:#ff4d9b;
- text-shadow:0 0 12px #ff1680;
- pointer-events:none;
- animation:heartFloat 3s ease-in-out infinite;
-}
-
-.h1{top:-8px;left:5%}
-.h2{top:15%;right:-8px;animation-delay:.5s}
-.h3{bottom:5%;left:-10px;animation-delay:1s}
-.h4{bottom:-10px;right:10%;animation-delay:1.5s}
-.h5{top:45%;left:-12px;animation-delay:.8s}
-.h6{top:45%;right:-12px;animation-delay:1.3s}
-
-@keyframes heartFloat{
- 0%,100%{transform:translateY(0) scale(1)}
- 50%{transform:translateY(-13px) scale(1.2)}
-}
-
-.particle{
- position:fixed;
- bottom:-30px;
- z-index:1;
- pointer-events:none;
- animation:float 7s linear forwards;
-}
-
-@keyframes float{
- 0%{transform:translateY(0) rotate(0);opacity:0}
- 15%{opacity:.8}
- 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-
-.small-note{
- font-size:12px;
- color:#c99ab8;
- margin:15px 0;
-}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.photo-button{position:relative;overflow:hidden;isolation:isolate}
+.photo-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:pointer;font-size:100px}
+.photo-wrap,.video-wrap{position:relative;width:100%;max-width:340px;padding:12px;margin:22px auto}
+.photo-frame,.video-frame{position:relative;z-index:2;padding:7px;border-radius:20px;border:2px solid #ff4c9e;background:#170a19;box-shadow:0 0 20px #ff258d,0 0 45px #ff258d66}
+#photoPreview{display:block;width:100%;max-height:55vh;aspect-ratio:9/12;object-fit:cover;border-radius:13px;background:#000}
+video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:contain;border-radius:13px;background:#000}
+.heart{position:absolute;z-index:3;font-size:25px;color:#ff4d9b;text-shadow:0 0 12px #ff1680;pointer-events:none;animation:heartFloat 3s ease-in-out infinite}
+.h1{top:-8px;left:5%}.h2{top:15%;right:-8px;animation-delay:.5s}.h3{bottom:5%;left:-10px;animation-delay:1s}.h4{bottom:-10px;right:10%;animation-delay:1.5s}.h5{top:45%;left:-12px;animation-delay:.8s}.h6{top:45%;right:-12px;animation-delay:1.3s}
+@keyframes heartFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-13px) scale(1.2)}}
+.particle{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:float 7s linear forwards}
+@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.small-note{font-size:12px;color:#c99ab8;margin:12px 0 18px}
+.unlock-note{color:#e5b5d0;font-size:13px;margin:10px auto 15px;line-height:1.6;max-width:320px}
+.lock-button{min-width:240px;position:relative}
+.lock-button.unlocked{background:linear-gradient(135deg,#ff278b,#9d1769);border-color:#ff65ad;color:white;box-shadow:0 0 25px #ff258d99;animation:unlockPulse 1s ease}
+@keyframes unlockPulse{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.share-status{min-height:22px;font-size:13px;color:#ffc0dc;margin:8px 0}
+.lock-animation{display:inline-block;margin-left:7px}
+.lock-animation.fly{animation:lockFly 1s ease forwards}
+@keyframes lockFly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}45%{opacity:1;transform:translate(12px,-35px) rotate(25deg) scale(1.3)}100%{opacity:0;transform:translate(45px,-100px) rotate(65deg) scale(.4)}}
+.unlock-hearts{font-size:25px;animation:unlockHearts 1.2s ease}
+@keyframes unlockHearts{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:scale(1)}}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <section id="start">
@@ -204,94 +64,77 @@ video{
 </section>
 
 <section id="uploadSection" class="hidden video-area">
-
  <div class="glow">📸❤️</div>
-
  <h1>Тоді спочатку<br>хочу твоє фото 😏</h1>
-
- <div class="subtitle">
-  Жду попочку, бо не отримаєш сюрприз 🙈❤️
- </div>
+ <div class="subtitle">Жду попочку, бо не отримаєш сюрприз 🙈❤️</div>
 
  <label class="photo-button">
   ДОДАТИ ФОТО 📷
-  <input
-   id="photoInput"
-   type="file"
-   accept="image/*"
-   onchange="handlePhoto(event)"
-  >
+  <input id="photoInput" type="file" accept="image/*" onchange="handlePhoto(event)">
  </label>
 
  <div id="photoResult" class="hidden">
 
   <div class="photo-wrap">
-
    <span class="heart h1">❤️</span>
    <span class="heart h2">💗</span>
    <span class="heart h3">💕</span>
    <span class="heart h4">💖</span>
    <span class="heart h5">💘</span>
    <span class="heart h6">❤️</span>
-
    <div class="photo-frame">
     <img id="photoPreview" alt="Твоє фото">
    </div>
-
   </div>
 
-  <div class="subtitle">
-   Яка ж ти красуня ❤️
+  <h1>Ти ж моя красуня ❤️</h1>
+  <div class="subtitle">А тепер поділись зі мною своїм фото 🙈</div>
+
+  <button id="shareButton" onclick="sharePhoto()">ПОДІЛИТИСЯ ФОТО ❤️</button>
+
+  <div class="unlock-note" id="unlockNote">
+   Надішли своє фото мені в Telegram ❤️<br>
+   І тоді замочки злетять та відкриють тобі сюрприз 🔐
   </div>
 
-  <button onclick="sharePhoto()">
-   ТВОЯ СУЧКА ❤️
-  </button>
+  <div id="shareStatus" class="share-status">Чекаю на твоє фото ❤️</div>
 
-  <div class="small-note">
-   Надішли мені своє фото 🙈
+  <div id="unlockEffect" class="hidden">
+   <div class="unlock-hearts">💖 🔓 💖</div>
   </div>
 
-  <button onclick="showVideo()">
-   ПЕРЕГЛЯНУТИ ВІДЕО 🎬
+  <button id="videoButton" class="lock-button" disabled onclick="showVideo()">
+   ВІДКРИТИ ВІДЕО <span id="lockIcon" class="lock-animation">🔒</span>
   </button>
 
  </div>
-
 </section>
 
 <section id="videoSection" class="hidden video-area">
-
  <div class="glow">💗</div>
  <h1>Це тільки для тебе ❤️</h1>
-
  <div class="video-wrap">
-
   <span class="heart h1">❤️</span>
   <span class="heart h2">💗</span>
   <span class="heart h3">💕</span>
   <span class="heart h4">💖</span>
   <span class="heart h5">💘</span>
   <span class="heart h6">❤️</span>
-
   <div class="video-frame">
-
    <video id="myVideo" controls playsinline preload="metadata">
     <source src="liza-video-hearts.mov" type="video/quicktime">
     Твій браузер не підтримує відео.
    </video>
-
   </div>
  </div>
-
 </section>
 
 </div>
 
 <script>
-
 let selectedPhoto=null;
 let photoUrl=null;
+let photoShared=false;
 
 function openSurprise(){
  document.getElementById('start').classList.add('hidden');
@@ -306,9 +149,7 @@ function showUpload(){
 }
 
 function handlePhoto(event){
-
  const file=event.target.files && event.target.files[0];
-
  if(!file)return;
 
  if(!file.type.startsWith('image/')){
@@ -318,77 +159,98 @@ function handlePhoto(event){
  }
 
  selectedPhoto=file;
+ photoShared=false;
 
- if(photoUrl){
-  URL.revokeObjectURL(photoUrl);
- }
-
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
  photoUrl=URL.createObjectURL(file);
 
  const preview=document.getElementById('photoPreview');
  const result=document.getElementById('photoResult');
 
- preview.onload=function(){
-  result.classList.remove('hidden');
-  createHearts(35);
- };
+ document.getElementById('videoButton').disabled=true;
+ document.getElementById('videoButton').innerHTML='ВІДКРИТИ ВІДЕО <span id="lockIcon" class="lock-animation">🔒</span>';
+ document.getElementById('unlockNote').innerHTML='Надішли своє фото мені в Telegram ❤️<br>І тоді замочки злетять та відкриють тобі сюрприз 🔐';
+ document.getElementById('shareStatus').textContent='Чекаю на твоє фото ❤️';
+ document.getElementById('unlockEffect').classList.add('hidden');
 
- preview.onerror=function(){
-  alert('Не вдалося відкрити це фото. Спробуй вибрати інше ❤️');
- };
-
+ preview.onload=()=>{result.classList.remove('hidden');createHearts(35)};
+ preview.onerror=()=>alert('Не вдалося відкрити це фото. Спробуй вибрати інше ❤️');
  preview.src=photoUrl;
 }
 
 async function sharePhoto(){
-
  if(!selectedPhoto){
   alert('Спочатку додай фото ❤️');
   return;
  }
 
- try{
+ const shareButton=document.getElementById('shareButton');
+ const status=document.getElementById('shareStatus');
 
+ if(!navigator.share){
+  status.textContent='Відкрий сайт у Safari, щоб поділитися фото ❤️';
+  return;
+ }
+
+ try{
   const file=new File(
    [selectedPhoto],
    selectedPhoto.name || 'liza-photo.jpg',
-   {type:selectedPhoto.type}
+   {type:selectedPhoto.type || 'image/jpeg'}
   );
 
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-
-   await navigator.share({
-    files:[file],
-    title:'Моє фото ❤️',
-    text:'Лови моє фото ❤️'
-   });
-
-  }else{
-
-   const link=document.createElement('a');
-   link.href=photoUrl;
-   link.download=selectedPhoto.name || 'liza-photo.jpg';
-   document.body.appendChild(link);
-   link.click();
-   link.remove();
-
-   alert('Фото збережено. Тепер можеш надіслати його мені в Telegram ❤️');
+  if(!navigator.canShare || !navigator.canShare({files:[file]})){
+   status.textContent='Браузер не підтримує поширення фото. Спробуй Safari ❤️';
+   return;
   }
+
+  shareButton.disabled=true;
+  shareButton.textContent='ВІДКРИВАЮ ПОШИРЕННЯ...';
+
+  await navigator.share({
+   files:[file],
+   title:'Моє фото ❤️',
+   text:'Лови моє фото ❤️'
+  });
+
+  photoShared=true;
+
+  const videoButton=document.getElementById('videoButton');
+  const lockIcon=document.getElementById('lockIcon');
+
+  status.textContent='Ти це зробила! Сюрприз відкрито ❤️';
+  document.getElementById('unlockNote').textContent='Моя красуня, тепер для тебе немає замочків 😘❤️';
+
+  if(lockIcon){
+   lockIcon.classList.add('fly');
+   setTimeout(()=>{
+    videoButton.innerHTML='ВІДКРИТИ ВІДЕО ❤️';
+   },450);
+  }
+
+  videoButton.disabled=false;
+  videoButton.classList.add('unlocked');
+  document.getElementById('unlockEffect').classList.remove('hidden');
+
+  shareButton.textContent='ФОТО ВІДПРАВЛЕНО ❤️';
+  createHearts(55);
 
  }catch(err){
-
-  if(err.name!=='AbortError'){
-   alert('Не вдалося відкрити меню відправлення. Спробуй ще раз ❤️');
+  if(err.name==='AbortError'){
+   status.textContent='Поширення скасовано. Замочок поки закритий 🔒';
+  }else{
+   status.textContent='Не вдалося поділитися фото. Спробуй ще раз ❤️';
   }
 
+  shareButton.disabled=false;
+  shareButton.textContent='ПОДІЛИТИСЯ ФОТО ❤️';
  }
-
 }
 
 function showVideo(){
+ if(!photoShared)return;
 
  document.getElementById('uploadSection').classList.add('hidden');
-
  document.getElementById('videoSection').classList.remove('hidden');
 
  document.getElementById('videoSection').scrollIntoView({
@@ -400,34 +262,21 @@ function showVideo(){
 }
 
 function createHeart(){
-
  const heart=document.createElement('div');
-
  heart.className='particle';
-
- heart.innerHTML=['❤️','💗','💕','💖','💘'][
-  Math.floor(Math.random()*5)
- ];
-
+ heart.innerHTML=['❤️','💗','💕','💖','💘'][Math.floor(Math.random()*5)];
  heart.style.left=Math.random()*100+'%';
  heart.style.fontSize=(15+Math.random()*25)+'px';
  heart.style.animationDuration=(5+Math.random()*5)+'s';
-
  document.body.appendChild(heart);
-
  setTimeout(()=>heart.remove(),10000);
 }
 
 function createHearts(count){
-
- for(let i=0;i<count;i++){
-  setTimeout(createHeart,i*100);
- }
-
+ for(let i=0;i<count;i++)setTimeout(createHeart,i*100);
 }
 
 setInterval(createHeart,1000);
-
 </script>
 
 </body>
