@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090510">
+<title>Тільки для тебе ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+ margin:0;
+ width:100%;
+ min-height:100%;
+ font-family:Arial,sans-serif;
+ background:#090510;
+ color:white;
+ overflow-x:hidden;
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:
+ radial-gradient(circle at 50% 35%,#42102e 0%,#19091d 38%,#090510 75%);
+}
+
+.heart{
+ position:fixed;
+ bottom:-30px;
+ color:#ff4d9b;
+ opacity:0;
+ pointer-events:none;
+ animation:float 7s linear forwards;
+ text-shadow:0 0 15px #ff1680;
+}
+
+@keyframes float{
+ 0%{transform:translateY(0) rotate(0);opacity:0}
+ 15%{opacity:.8}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.container{
+ width:100%;
+ max-width:440px;
+ text-align:center;
+ position:relative;
+ z-index:2;
+}
+
+.glow{
+ font-size:55px;
+ margin-bottom:25px;
+ filter:drop-shadow(0 0 18px #ff258d);
+ animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.13)}
+}
+
+h1{
+ font-size:29px;
+ letter-spacing:2px;
+ line-height:1.3;
+ text-shadow:0 0 20px #ff258d;
+ margin:0 0 15px;
+}
+
+.subtitle{
+ color:#d8a8c5;
+ font-size:15px;
+ line-height:1.6;
+ margin-bottom:32px;
+}
+
+button{
+ border:1px solid #ff65ad;
+ color:white;
+ background:linear-gradient(135deg,#ff278b,#9d1769);
+ padding:17px 30px;
+ border-radius:40px;
+ font-size:16px;
+ font-weight:bold;
+ letter-spacing:1px;
+ box-shadow:0 0 25px #ff258d66;
+ cursor:pointer;
+ transition:.3s;
+}
+
+button:active{
+ transform:scale(.94);
+}
+
+.hidden{display:none!important}
+
+.video-area{
+ animation:appear 1s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.video-frame{
+ padding:8px;
+ border-radius:20px;
+ border:1px solid #ff4c9e;
+ background:#170a19;
+ box-shadow:0 0 30px #ff258d55;
+ margin-top:20px;
+}
+
+video{
+ display:block;
+ width:100%;
+ max-height:65vh;
+ border-radius:14px;
+ background:#000;
+}
+
+.back{
+ margin-top:22px;
+ background:#241022;
+ border:1px solid #753052;
+ font-size:13px;
+ padding:12px 22px;
+}
+
+.particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<main class="container">
+
+<section id="start">
+
+<div class="glow">❤️</div>
+
+<h1>У МЕНЕ ДЛЯ ТЕБЕ<br>ДЕЩО Є...</h1>
+
+<div class="subtitle">
+Але спочатку натисни на кнопку 🙈
+</div>
+
+<button onclick="openSurprise()">
+ВІДКРИТИ СЮРПРИЗ ❤️
+</button>
+
+</section>
+
+<section id="surprise" class="hidden">
+
+<div class="glow">💗</div>
+
+<h1>ТВІЙ СЮРПРИЗ</h1>
+
+<div class="video-frame">
+
+<video
+ id="myVideo"
+ controls
+ playsinline
+ preload="metadata">
+
+<source src="video.mp4" type="video/mp4">
+
+Твій браузер не підтримує відео.
+
+</video>
+
+</div>
+
+</section>
+
+</main>
+
+<script>
+
+function openSurprise(){
+
+ document.getElementById('start').classList.add('hidden');
+
+ document.getElementById('surprise').classList.remove('hidden');
+
+ createHearts(35);
+
+}
+
+function createHeart(){
+
+ const heart=document.createElement('div');
+
+ heart.className='heart';
+
+ heart.innerHTML=['❤️','💗','💕','💖','💘'][
+ Math.floor(Math.random()*5)
+ ];
+
+ heart.style.left=Math.random()*100+'%';
+
+ heart.style.fontSize=(15+Math.random()*25)+'px';
+
+ heart.style.animationDuration=(5+Math.random()*5)+'s';
+
+ document.body.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),10000);
+
+}
+
+function createHearts(count){
+
+ for(let i=0;i<count;i++){
+
+  setTimeout(createHeart,i*100);
+
+ }
+
+}
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
