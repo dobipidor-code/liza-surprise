@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090510">
 <title>Тільки для тебе ❤️</title>
-
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif;background:#090510;color:white}
@@ -23,6 +22,7 @@ button:disabled{background:linear-gradient(135deg,#38303b,#211b27);border-color:
 @keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 .photo-button{position:relative;overflow:hidden;isolation:isolate}
 .photo-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:pointer;font-size:100px}
+.photo-hint{color:#ffc0dc;font-size:14px;line-height:1.6;max-width:320px;margin:12px auto 22px;text-shadow:0 0 12px #ff258d66}
 .photo-wrap,.video-wrap{position:relative;width:100%;max-width:340px;padding:12px;margin:22px auto}
 .photo-frame,.video-frame{position:relative;z-index:2;padding:7px;border-radius:20px;border:2px solid #ff4c9e;background:#170a19;box-shadow:0 0 20px #ff258d,0 0 45px #ff258d66}
 #photoPreview{display:block;width:100%;max-height:55vh;aspect-ratio:9/12;object-fit:cover;border-radius:13px;background:#000}
@@ -45,7 +45,6 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
 @keyframes unlockHearts{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:scale(1)}}
 </style>
 </head>
-
 <body>
 <div class="container">
 
@@ -65,16 +64,19 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
 
 <section id="uploadSection" class="hidden video-area">
  <div class="glow">📸❤️</div>
- <h1>Тоді спочатку<br>хочу твоє фото 😏</h1>
- <div class="subtitle">Жду попочку, бо не отримаєш сюрприз 🙈❤️</div>
+ <h1>Тоді спочатку покажи<br>яка вона мокренька 🥰🥵</h1>
+ <div class="subtitle">Жду мою сладенькую з ніжними пальчиками ❤️</div>
 
  <label class="photo-button">
   ДОДАТИ ФОТО 📷
   <input id="photoInput" type="file" accept="image/*" onchange="handlePhoto(event)">
  </label>
 
- <div id="photoResult" class="hidden">
+ <div class="photo-hint">
+  Біжи спочатку зніми і тоді зможеш додати і пройти далі 😘
+ </div>
 
+ <div id="photoResult" class="hidden">
   <div class="photo-wrap">
    <span class="heart h1">❤️</span>
    <span class="heart h2">💗</span>
@@ -91,7 +93,6 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
   <div class="subtitle">А тепер поділись зі мною своїм фото 🙈</div>
 
   <button id="shareButton" onclick="sharePhoto()">ПОДІЛИТИСЯ ФОТО ❤️</button>
-
   <div class="unlock-note" id="unlockNote">
    Надішли своє фото мені в Telegram ❤️<br>
    І тоді замочки злетять та відкриють тобі сюрприз 🔐
@@ -128,7 +129,6 @@ video{display:block;width:100%;aspect-ratio:9/16;max-height:68vh;object-fit:cont
   </div>
  </div>
 </section>
-
 </div>
 
 <script>
@@ -166,12 +166,13 @@ function handlePhoto(event){
 
  const preview=document.getElementById('photoPreview');
  const result=document.getElementById('photoResult');
-
  document.getElementById('videoButton').disabled=true;
  document.getElementById('videoButton').innerHTML='ВІДКРИТИ ВІДЕО <span id="lockIcon" class="lock-animation">🔒</span>';
  document.getElementById('unlockNote').innerHTML='Надішли своє фото мені в Telegram ❤️<br>І тоді замочки злетять та відкриють тобі сюрприз 🔐';
  document.getElementById('shareStatus').textContent='Чекаю на твоє фото ❤️';
  document.getElementById('unlockEffect').classList.add('hidden');
+ document.getElementById('shareButton').disabled=false;
+ document.getElementById('shareButton').textContent='ПОДІЛИТИСЯ ФОТО ❤️';
 
  preview.onload=()=>{result.classList.remove('hidden');createHearts(35)};
  preview.onerror=()=>alert('Не вдалося відкрити це фото. Спробуй вибрати інше ❤️');
@@ -191,7 +192,6 @@ async function sharePhoto(){
   status.textContent='Відкрий сайт у Safari, щоб поділитися фото ❤️';
   return;
  }
-
  try{
   const file=new File(
    [selectedPhoto],
@@ -214,7 +214,6 @@ async function sharePhoto(){
   });
 
   photoShared=true;
-
   const videoButton=document.getElementById('videoButton');
   const lockIcon=document.getElementById('lockIcon');
 
@@ -227,7 +226,6 @@ async function sharePhoto(){
     videoButton.innerHTML='ВІДКРИТИ ВІДЕО ❤️';
    },450);
   }
-
   videoButton.disabled=false;
   videoButton.classList.add('unlocked');
   document.getElementById('unlockEffect').classList.remove('hidden');
@@ -275,7 +273,6 @@ function createHeart(){
 function createHearts(count){
  for(let i=0;i<count;i++)setTimeout(createHeart,i*100);
 }
-
 setInterval(createHeart,1000);
 </script>
 
