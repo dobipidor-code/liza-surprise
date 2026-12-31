@@ -50,7 +50,7 @@ body{
 
 h1{
  font-size:28px;
- letter-spacing:2px;
+ letter-spacing:1px;
  line-height:1.4;
  text-shadow:0 0 20px #ff258d;
  margin:0 0 15px;
@@ -93,8 +93,9 @@ button:active{transform:scale(.94)}
 .video-wrap{
  position:relative;
  width:100%;
+ max-width:340px;
  padding:12px;
- margin:30px auto 0;
+ margin:25px auto 0;
 }
 
 .video-frame{
@@ -112,7 +113,9 @@ button:active{transform:scale(.94)}
 video{
  display:block;
  width:100%;
+ aspect-ratio:9 / 16;
  max-height:68vh;
+ object-fit:contain;
  border-radius:13px;
  background:#000;
 }
@@ -160,6 +163,8 @@ video{
 
 <div class="container">
 
+<!-- ПЕРШИЙ ЕКРАН -->
+
 <section id="start">
 
 <div class="glow">❤️</div>
@@ -176,11 +181,26 @@ video{
 
 </section>
 
+
+<!-- ЕКРАН ІЗ ПИТАННЯМ -->
+
 <section id="surprise" class="hidden video-area">
 
 <div class="glow">💗</div>
 
-<h1>ТВІЙ СЮРПРИЗ</h1>
+<h1>Ти моя послушна сучка? ❤️</h1>
+
+<div class="subtitle">
+Ну що, перевіримо? 🙈
+</div>
+
+<button onclick="showVideo()">
+ТАК ❤️
+</button>
+
+<!-- ВІДЕО -->
+
+<div id="videoContent" class="hidden">
 
 <div class="video-wrap">
 
@@ -207,20 +227,39 @@ video{
 
 </div>
 </div>
+</div>
 
 </section>
 
 </div>
 
+
 <script>
 
 function openSurprise(){
 
- document.getElementById('start').classList.add('hidden');
+ document.getElementById('start')
+ .classList.add('hidden');
 
- document.getElementById('surprise').classList.remove('hidden');
+ document.getElementById('surprise')
+ .classList.remove('hidden');
 
- createHearts(35);
+ createHearts(25);
+
+}
+
+function showVideo(){
+
+ const content=document.getElementById('videoContent');
+
+ content.classList.remove('hidden');
+
+ content.scrollIntoView({
+  behavior:'smooth',
+  block:'center'
+ });
+
+ createHearts(30);
 
 }
 
@@ -249,7 +288,9 @@ function createHeart(){
 function createHearts(count){
 
  for(let i=0;i<count;i++){
+
   setTimeout(createHeart,i*100);
+
  }
 
 }
